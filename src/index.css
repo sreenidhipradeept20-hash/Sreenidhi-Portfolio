@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #18233f;
+  background: #f8faff;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f8faff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #d9d1ff;
+  color: #18233f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f5fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4d3e8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9caed0;
+}
+
+@layer components {
+  .section-pad {
+    @apply px-6 py-20 sm:px-10 lg:px-20 lg:py-28;
+  }
+
+  .surface-card {
+    @apply rounded-[28px] border border-white/80 bg-white/80 shadow-card backdrop-blur-xl;
+    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  }
+
+  .surface-card:hover {
+    @apply -translate-y-1 border-sky-200 shadow-soft;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-sky-600;
+  }
+
+  .display-title {
+    @apply font-display font-extrabold tracking-[-0.045em] text-ink;
+  }
+
+  .gradient-ink {
+    background: linear-gradient(105deg, #5271d8 10%, #4f9ed8 58%, #ad8fe8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white;
+    transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+  }
+
+  .button-primary:hover {
+    @apply -translate-y-0.5 bg-sky-600 shadow-lg shadow-sky-200;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/70 px-6 py-3.5 text-sm font-bold text-ink;
+    transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+  }
+
+  .button-secondary:hover {
+    @apply -translate-y-0.5 border-sky-300 bg-skywash;
+  }
+
+  .edit-shell {
+    @apply relative rounded-[32px] outline-2 outline-dashed outline-sky-300/80 outline-offset-4;
+  }
+
+  .edit-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(91, 156, 219, 0.12);
+  }
+}
